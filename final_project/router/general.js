@@ -17,8 +17,12 @@ public_users.get('/',function (req, res) {
 
 // Get book details based on ISBN
 public_users.get('/isbn/:isbn',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+    if(books[req.params.isbn]){
+        res.send(JSON.stringify(books[req.params.isbn]));
+    }
+    else{
+        res.status(404).json({message: "No book found"})
+    }
  });
   
 // Get book details based on author
