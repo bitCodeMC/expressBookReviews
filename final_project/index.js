@@ -12,8 +12,8 @@ app.use("/customer",session({secret:"fingerprint_customer",resave: true, saveUni
 
 app.use("/customer/auth/*", function auth(req,res,next){
     if(req.session.authorization){
-        let token = req.session.authorization['accessToken'];
-        jwt.verify(token, "access", (err, user) => {
+        let token = req.session.authorization.token;
+        jwt.verify(token, "secret_key", (err, user) => {
             if(!err){
                 req.user = user;
                 next();
