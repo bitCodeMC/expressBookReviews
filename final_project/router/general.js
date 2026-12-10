@@ -114,4 +114,23 @@ public_users.get('/async/author/:author',function (req, res) {
         res.status(404).json({message: err});
     });
 });
+public_users.get('/async/title/:title',function (req, res) {
+    let bookDetails = new Promise((resolve, reject) => {
+        setTimeout(() => {
+            const title = req.params.title;
+            const filteredBooks = Object.values(books).filter(book => book.title.toLowerCase() === title.toLowerCase());
+            if(filteredBooks.length > 0){
+                resolve(filteredBooks);
+            }
+            else{
+                reject("No books found for this title");
+            }
+        }, 1000);
+    });
+    bookDetails.then((data) => {
+        res.send(JSON.stringify(data));
+    }).catch((err) => {
+        res.status(404).json({message: err});
+    });
+}); 
 module.exports.general = public_users;
